@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sweet 19th Birthday — Dwi Sinta Lestari</title>
+    <!-- Google Fonts (dengan fallback font sistem elegan jika dibuka 100% offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. RESET & DESIGN TOKENS (100% PURE NATIVE CSS)
+           ========================================================= */
+        :root {
+            --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+            --pink-pastel: #ffe4ec;
+            --pink-soft: #ffb3c6;
+            --magenta-soft: #ff7597;
+            --rose-primary: #f43f5e;
+            --rose-dark: #881337;
+            --text-main: #591c31;
+            --text-muted: rgba(136, 19, 55, 0.78);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe0eb 35%, #ffd1e3 70%, #fce7f3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-main);
+            line-height: 1.6;
+            touch-action: manipulation;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        button, a {
+            font-family: inherit;
+            text-decoration: none;
+            border: none;
+            background: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           2. FLOATING LIQUID BLOBS BACKGROUND (PARALLAX ORBS)
+           ========================================================= */
+        .bg-blobs {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(55px);
+            -webkit-filter: blur(55px);
+            will-change: transform;
+        }
+
+        .orb-1 {
+            top: -80px;
+            left: -80px;
+            width: 340px;
+            height: 340px;
+            background: linear-gradient(135deg, rgba(249, 168, 212, 0.65), rgba(251, 113, 133, 0.4));
+            animation: blobFloat 12s infinite alternate ease-in-out;
+        }
+
+        .orb-2 {
+            top: 22%;
+            right: -100px;
+            width: 380px;
+            height: 380px;
+            background: linear-gradient(225deg, rgba(253, 230, 138, 0.5), rgba(249, 168, 212, 0.5), rgba(240, 171, 252, 0.4));
+            animation: blobFloat 15s infinite alternate-reverse ease-in-out;
+        }
+
+        .orb-3 {
+            bottom: 40px;
+            left: 20px;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, rgba(253, 164, 175, 0.55), rgba(251, 207, 232, 0.6));
+            animation: blobFloat 13s infinite alternate ease-in-out;
+        }
+
+        .orb-4 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 460px;
+            height: 460px;
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        @keyframes blobFloat {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(28px, -36px) scale(1.1); }
+            66% { transform: translate(-22px, 22px) scale(0.93); }
+            100% { transform: translate(12px, -12px) scale(1.04); }
+        }
+
+        /* =========================================================
+           3. LIQUID GLASS CARD & DYNAMIC SPECULAR GLARE
+           ========================================================= */
+        .liquid-glass {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.78) 0%,
+                rgba(255, 240, 246, 0.52) 50%,
+                rgba(255, 224, 236, 0.42) 100%
+            );
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 20px 45px -12px rgba(219, 39, 119, 0.16),
+                inset 0 2px 3px rgba(255, 255, 255, 0.95),
+                inset 0 -3px 8px rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle 250px at var(--glare-x, 50%) var(--glare-y, 20%),
+                rgba(255, 255, 255, 0.65) 0%,
+                rgba(255, 228, 236, 0.22) 45%,
+                transparent 75%
+            );
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.85;
+        }
+
+        /* =========================================================
+           4. FLOATING MUSIC PLAYER PILL (TOP RIGHT)
+           ========================================================= */
+        .music-floating-wrap {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 40;
+        }
+
+        .music-pill-btn {
+            border-radius: 9999px;
+            padding: 8px 16px 8px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 12px 28px -6px rgba(244, 63, 94, 0.22);
+            transition: transform 0.25s ease;
+        }
+
+        .music-pill-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .music-pill-btn:active {
+            transform: scale(0.96);
+        }
+
+        .music-icon-circle {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #ec4899, #fb7185);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.6);
+        }
+
+        .music-text-box {
+            text-align: left;
+        }
+
+        .music-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--rose-dark);
+            line-height: 1.2;
+        }
+
+        .music-sub {
+            font-size: 10px;
+            font-weight: 600;
+            color: rgba(225, 29, 72, 0.85);
+            line-height: 1.2;
+        }
+
+        /* Visualizer Equalizer */
+        .music-visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 2px;
+            height: 14px;
+        }
+
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: #ffffff;
+            height: 5px;
+        }
+
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s infinite alternate ease-in-out; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.42s infinite alternate-reverse ease-in-out 0.1s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.65s infinite alternate ease-in-out 0.2s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.48s infinite alternate-reverse ease-in-out 0.15s; }
+
+        @keyframes eqBounce {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
+        /* =========================================================
+           5. MAIN LAYOUT CONTAINER & TYPOGRAPHY
+           ========================================================= */
+        .main-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 76px 16px 88px;
+            display: flex;
+            flex-direction: column;
+            gap: 44px;
+        }
+
+        @media (min-width: 640px) {
+            .main-container {
+                padding: 88px 24px 96px;
+                gap: 56px;
+            }
+        }
+
+        .card-section {
+            border-radius: 36px;
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .card-section {
+                border-radius: 42px;
+                padding: 46px 40px;
+            }
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(251, 207, 232, 0.9);
+            box-shadow: 0 4px 12px rgba(244, 63, 94, 0.08);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #db2777;
+        }
+
+        .float-anim {
+            animation: floatY 3.8s ease-in-out infinite;
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .hand-subtitle {
+            font-family: var(--font-hand);
+            font-size: 26px;
+            font-weight: 700;
+            color: #f43f5e;
+            margin-top: 18px;
+            margin-bottom: 4px;
+        }
+
+        @media (min-width: 640px) {
+            .hand-subtitle {
+                font-size: 32px;
+            }
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #881337 0%, #db2777 50%, #9f1239 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 4px 0;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 58px;
+            }
+        }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--rose-dark);
+            line-height: 1.25;
+            margin-top: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .section-heading {
+                font-size: 36px;
+            }
+        }
+
+        .date-box {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: inset 0 1px 4px rgba(244, 63, 94, 0.08);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--rose-dark);
+        }
+
+        .hero-desc {
+            max-width: 540px;
+            margin: 20px auto 0;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        @media (min-width: 640px) {
+            .hero-desc {
+                font-size: 16px;
+            }
+        }
+
+        .sender-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 18px;
+            padding: 7px 22px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(252, 231, 243, 0.95), rgba(255, 255, 255, 0.9), rgba(255, 228, 230, 0.95));
+            border: 1px solid rgba(249, 168, 212, 0.85);
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.1);
+            font-family: var(--font-hand);
+            font-size: 24px;
+            font-weight: 700;
+            color: #be123c;
+        }
+
+        /* =========================================================
+           6. BUTTONS (LIQUID PINK & GLASS SECONDARY)
+           ========================================================= */
+        .btn-group {
+            margin-top: 26px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-liquid-pink {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #ff85a2 0%, #f43f5e 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow:
+                0 10px 24px -5px rgba(244, 63, 94, 0.45),
+                inset 0 2px 3px rgba(255, 255, 255, 0.75);
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .btn-liquid-pink:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 28px -5px rgba(244, 63, 94, 0.55);
+        }
+
+        .btn-liquid-pink:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        .btn-glass-white {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.82);
+            color: var(--rose-dark);
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid rgba(251, 207, 232, 0.9);
+            box-shadow: 0 6px 16px rgba(244, 63, 94, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-glass-white:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-glass-white:active {
+            transform: scale(0.97);
+        }
+
+        /* =========================================================
+           7. GALLERY SECTION (3 PHOTOS + HEART REACTION + ORIENTATION FIX)
+           ========================================================= */
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .gallery-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+            .gallery-card-offset {
+                transform: translateY(12px);
+            }
+        }
+
+        .photo-card {
+            border-radius: 30px;
+            padding: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            border-radius: 22px;
+            overflow: hidden;
+            background: rgba(255, 228, 236, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .photo-card:hover .photo-img {
+            transform: scale(1.05);
+        }
+
+        /* Orientasi portrait tegak yang rapi pada foto selfie ketiga (image_6b23eb.jpg) */
+        .photo-orient-fix {
+            transform: rotate(-90deg) scale(1.38);
+            transform-origin: center center;
+        }
+
+        .photo-card:hover .photo-orient-fix {
+            transform: rotate(-90deg) scale(1.45);
+        }
+
+        .zoom-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: var(--rose-dark);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .zoom-btn:hover {
+            background: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .like-pill {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            z-index: 10;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            font-weight: 700;
+            color: #be123c;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .photo-caption-box {
+            padding: 14px 6px 4px;
+            text-align: center;
+        }
+
+        .photo-caption-title {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--rose-dark);
+        }
+
+        .photo-caption-sub {
+            font-family: var(--font-hand);
+            font-size: 20px;
+            color: #db2777;
+            margin-top: 2px;
+        }
+
+        /* Pop-up Hati ala Instagram di atas Foto */
+        .photo-heart-burst {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+            z-index: 20;
+            font-size: 64px;
+            filter: drop-shadow(0 8px 18px rgba(244, 63, 94, 0.55));
+            animation: instaHeartPop 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes instaHeartPop {
+            0% { transform: translate(-50%, -50%) scale(0.1) rotate(-12deg); opacity: 0; }
+            35% { transform: translate(-50%, -50%) scale(1.25) rotate(6deg); opacity: 1; }
+            65% { transform: translate(-50%, -50%) scale(0.95) rotate(-3deg); opacity: 1; }
+            100% { transform: translate(-50%, -65%) scale(1.15) rotate(0deg); opacity: 0; }
+        }
+
+        /* =========================================================
+           8. INTERACTIVE WISH BUBBLES (5 KAPSUL HARAPAN DARI RIKO)
+           ========================================================= */
+        .bubbles-grid {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 10px 0;
+        }
+
+        @media (min-width: 640px) {
+            .bubbles-grid {
+                gap: 24px;
+            }
+        }
+
+        .wish-bubble {
+            width: 88px;
+            height: 88px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 228, 236, 0.6) 48%, rgba(255, 133, 162, 0.38) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 14px 28px -8px rgba(244, 63, 94, 0.28),
+                inset 0 6px 14px rgba(255, 255, 255, 0.95),
+                inset 0 -8px 16px rgba(244, 114, 182, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            animation: bubbleBob 4.5s ease-in-out infinite;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .wish-bubble {
+                width: 106px;
+                height: 106px;
+            }
+        }
+
+        @keyframes bubbleBob {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        .wish-bubble:hover {
+            transform: scale(1.1) translateY(-6px);
+        }
+
+        .wish-bubble.popped {
+            animation: bubblePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes bubblePop {
+            0% { transform: scale(1); opacity: 1; }
+            45% { transform: scale(1.36); opacity: 0.85; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .bubble-emoji {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .bubble-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--rose-dark);
+            margin-top: 5px;
+        }
+
+        .bubble-msg-card {
+            margin: 18px auto 0;
+            max-width: 560px;
+            min-height: 116px;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1.5px solid rgba(251, 207, 232, 0.9);
+            padding: 20px 18px;
+            box-shadow: inset 0 2px 6px rgba(244, 63, 94, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bubble-msg-title {
+            font-family: var(--font-hand);
+            font-size: 24px;
+            font-weight: 700;
+            color: #db2777;
+        }
+
+        @media (min-width: 640px) {
+            .bubble-msg-title {
+                font-size: 28px;
+            }
+        }
+
+        .bubble-msg-body {
+            font-size: 13px;
+            color: var(--text-main);
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        @media (min-width: 640px) {
+            .bubble-msg-body {
+                font-size: 14px;
+            }
+        }
+
+        .progress-chip {
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 9999px;
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        /* =========================================================
+           9. INTERACTIVE BIRTHDAY CAKE & CANDLE 19
+           ========================================================= */
+        .cake-stage {
+            margin: 20px auto 14px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cake-touch-area {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            padding: 10px;
+            border-radius: 28px;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-touch-area:hover {
+            transform: scale(1.04);
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.95; }
+            50% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 1; }
+            75% { transform: scale(1.04, 0.97) rotate(3deg); opacity: 0.92; }
+        }
+
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: flicker 0.9s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.85));
+        }
+
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+            100% { transform: translateY(-32px) scale(1.8); opacity: 0; }
+        }
+
+        .smoke-puff {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        .mic-bar-box {
+            max-width: 300px;
+            margin: 0 auto 16px;
+            padding: 10px 14px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(251, 207, 232, 0.95);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--rose-dark);
+        }
+
+        .mic-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .mic-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 9999px;
+            background: #fce7f3;
+            overflow: hidden;
+        }
+
+        .mic-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f472b6, #f43f5e);
+            transition: width 0.08s linear;
+        }
+
+        .surprise-card {
+            margin: 22px auto 0;
+            max-width: 500px;
+            padding: 20px;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1.5px solid rgba(249, 168, 212, 0.85);
+            box-shadow: 0 10px 25px rgba(244, 63, 94, 0.12);
+        }
+
+        /* =========================================================
+           10. 3D ENVELOPE LETTER + TYPEWRITER + HUG BUTTON
+           ========================================================= */
+        .letter-icon-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #f472b6, #f43f5e);
+            color: #ffffff;
+            box-shadow: 0 10px 22px rgba(244, 63, 94, 0.32);
+            margin: 0 auto 14px;
+        }
+
+        .envelope-wrapper {
+            perspective: 1100px;
+            max-width: 620px;
+            margin: 22px auto 0;
+        }
+
+        .envelope-card {
+            position: relative;
+            cursor: pointer;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 2px solid rgba(249, 168, 212, 0.9);
+            padding: 24px 20px;
+            box-shadow: 0 10px 28px rgba(244, 63, 94, 0.1);
+            overflow: hidden;
+            transition: background 0.35s ease, transform 0.25s ease;
+        }
+
+        .envelope-card:hover {
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 74px;
+            background: linear-gradient(180deg, rgba(251, 207, 232, 0.85), rgba(255, 228, 230, 0.45));
+            border-bottom: 1px solid rgba(244, 114, 182, 0.5);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+            pointer-events: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backface-visibility: hidden;
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-closed-body {
+            padding-top: 48px;
+            padding-bottom: 8px;
+        }
+
+        .envelope-open-body {
+            padding-top: 22px;
+            text-align: left;
+            font-size: 14px;
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-open-body {
+                font-size: 15px;
+            }
+        }
+
+        .letter-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid rgba(251, 207, 232, 0.85);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .typewriter-box {
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .letter-sig {
+            font-family: var(--font-hand);
+            font-size: 26px;
+            font-weight: 700;
+            color: #e11d48;
+            text-align: right;
+            margin-top: 14px;
+            opacity: 0;
+            transition: opacity 0.7s ease;
+        }
+
+        .letter-sig.visible {
+            opacity: 1;
+        }
+
+        .hug-area {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hug-toast {
+            padding: 8px 18px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(249, 168, 212, 0.95);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--rose-dark);
+            box-shadow: 0 6px 18px rgba(244, 63, 94, 0.15);
+        }
+
+        /* =========================================================
+           11. FOOTER & LIGHTBOX MODAL
+           ========================================================= */
+        .site-footer {
+            text-align: center;
+            padding: 0 16px 36px;
+        }
+
+        .footer-pill {
+            display: inline-block;
+            border-radius: 9999px;
+            padding: 10px 22px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(76, 5, 25, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .lightbox-box {
+            max-width: 440px;
+            width: 100%;
+            border-radius: 30px;
+            padding: 18px;
+            position: relative;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            z-index: 15;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--rose-dark);
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        .lightbox-img-wrap {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            max-height: 62vh;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #ffe4ec;
+            border: 1.5px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =========================================================
+           12. INTERACTIVE PARTICLES (RIPPLE, SPARKLES, FLOATING HEARTS)
+           ========================================================= */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 55;
+        }
+
+        .liquid-ripple {
+            position: fixed;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 52;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.35) 0%, rgba(255, 255, 255, 0.05) 70%, transparent 100%);
+            transform: translate(-50%, -50%) scale(0.1);
+            animation: rippleExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes rippleExpand {
+            0% { width: 20px; height: 20px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
+            100% { width: 160px; height: 160px; opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        .cursor-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 51;
+            font-size: 14px;
+            transform: translate(-50%, -50%);
+            animation: sparkleFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes sparkleFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 28px))) scale(1.2) rotate(160deg); }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: 20px;
+            pointer-events: none;
+            z-index: 58;
+            font-size: 28px;
+            animation: floatUpHeart 3.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes floatUpHeart {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
+            50% { opacity: 0.95; }
+            100% { transform: translateY(-85vh) scale(1.35) rotate(25deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Liquid Blobs Background -->
+    <div class="bg-blobs">
+        <div data-parallax-speed="0.03" class="orb orb-1 parallax-orb"></div>
+        <div data-parallax-speed="-0.04" class="orb orb-2 parallax-orb"></div>
+        <div data-parallax-speed="0.035" class="orb orb-3 parallax-orb"></div>
+        <div data-parallax-speed="-0.02" class="orb orb-4 parallax-orb"></div>
+    </div>
+
+    <!-- Floating Music Player Pill (Top Right) -->
+    <div class="music-floating-wrap">
+        <button id="music-toggle-btn" type="button" onclick="toggleBirthdayMusic()" class="liquid-glass music-pill-btn">
+            <span class="music-icon-circle">
+                <!-- Explicit width & height pada SVG agar tidak pernah membesar -->
+                <svg id="icon-music-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+                <span id="music-visualizer" class="music-visualizer hidden">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                </span>
+            </span>
+            <span class="music-text-box">
+                <span id="music-status-text" class="music-title" style="display:block;">Putar Lagu Ultah</span>
+                <span class="music-sub" style="display:block;">Music Box Melody ✨</span>
+            </span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <main class="main-container">
+
+        <!-- 1. HERO SECTION -->
+        <section class="liquid-glass tilt-card card-section">
+            <div class="badge-pill float-anim">
+                <!-- Explicit width & height pada SVG pita -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#ec4899">
+                    <path d="M12 10.5c-1.5-2.5-4.5-4.5-7-3.5-2.2.9-2.8 3.8-1.2 5.6 1.4 1.6 4.2 1.2 6.4-.1L7 19l2.5 1 2.5-5.2L14.5 20l2.5-1-3.2-6.5c2.2 1.3 5 1.7 6.4.1 1.6-1.8 1-4.7-1.2-5.6-2.5-1-5.5 1-7 3.5z"/>
+                </svg>
+                <span>Sweet 19th Chapter</span>
+                <span>✦</span>
+            </div>
+
+            <p class="hand-subtitle">Selamat Ulang Tahun yang ke-19,</p>
+
+            <h1 class="hero-title">Dwi Sinta Lestari</h1>
+
+            <div class="date-box">
+                <span>🎀</span>
+                <span>9 Desember 2007 — 9 Desember 2026</span>
+                <span>🎂</span>
+            </div>
+
+            <p class="hero-desc">
+                Sembilan belas tahun penuh cahaya, senyuman manis, dan langkah-langkah indah. Semoga di babak baru ini semesta selalu memelukmu dengan kebahagiaan tanpa batas.
+            </p>
+
+            <div>
+                <span class="sender-badge">Dari aku sayang, Riko 💕</span>
+            </div>
+
+            <div class="btn-group">
+                <a href="#kue-section" class="btn-liquid-pink">
+                    <span>Tiup Lilin 19</span>
+                    <span>🕯️</span>
+                </a>
+                <a href="#kapsul-section" class="btn-glass-white">
+                    <span>Pecahkan Kapsul Cinta</span>
+                    <span>🫧</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. GALERI FOTO & KENANGAN INTERAKTIF -->
+        <section id="galeri-section">
+            <div class="gallery-header">
+                <span class="badge-pill">Sweet Memories</span>
+                <h2 class="section-heading">Potret Manis & Momen Indah ✨</h2>
+                <p class="gallery-sub">Ketuk foto untuk memberi reaksi cinta 💖 atau ketuk ikon 🔍 untuk memperbesar</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Foto 1: image_11ce05.jpg -->
+                <div onclick="triggerPhotoLove(this)" class="liquid-glass tilt-card photo-card">
+                    <div class="photo-frame">
+                        <img src="https://user70700.na.imgto.link/public/20261208/fb80d9159c1e3ab745b5313e-img-1441.avif"
+                             alt="Dwi Sinta Lestari - Momen Tercantik"
+                             onerror="this.src='https://user70700.na.imgto.link/public/20261208/fb80d9159c1e3ab745b5313e-img-1441.avif"
+                             class="photo-img">
+                        <button type="button"
+                                onclick="event.stopPropagation(); openLightbox('https://user70700.na.imgto.link/public/20261208/fb80d9159c1e3ab745b5313e-img-1441.avif', 'Cute & Chic Vibes 🎀', 'Setiap langkah selalu memancarkan pesona ceria yang bikin hari terasa lebih hangat.', false)"
+                                class="zoom-btn"
+                                title="Perbesar Foto">🔍</button>
+                        <div class="like-pill">
+                            <span>💖</span>
+                            <span class="photo-like-count">19</span>
+                        </div>
+                    </div>
+                    <div class="photo-caption-box">
+                        <h3 class="photo-caption-title">Cute & Chic Vibes 🎀</h3>
+                        <p class="photo-caption-sub">Always shining bright!</p>
+                    </div>
+                </div>
+
+                <!-- Foto 2: image_485b69.jpg -->
+                <div onclick="triggerPhotoLove(this)" class="liquid-glass tilt-card photo-card gallery-card-offset">
+                    <div class="photo-frame">
+                        <img src="https://user70700.na.imgto.link/public/20261208/53d7fbbad392f44d811f6e7b-fullsizerender.avif"
+                             alt="Dwi Sinta Lestari - Mirror Selfie"
+                             onerror="this.src='"
+                             class="photo-img">
+                        <button type="button"
+                                onclick="event.stopPropagation(); openLightbox('https://user70700.na.imgto.link/public/20261208/53d7fbbad392f44d811f6e7b-fullsizerender.avif', 'Our Golden Memories 💕', 'Tawa lepas dan kebersamaan seru kita berdua yang selalu jadi momen favorit Riko.', false)"
+                                class="zoom-btn"
+                                title="Perbesar Foto">🔍</button>
+                        <div class="like-pill">
+                            <span>💕</span>
+                            <span class="photo-like-count">99</span>
+                        </div>
+                    </div>
+                    <div class="photo-caption-box">
+                        <h3 class="photo-caption-title">Our Golden Memories 💕</h3>
+                        <p class="photo-caption-sub">Best moments with you</p>
+                    </div>
+                </div>
+
+                <!-- Foto 3: image_6b23eb.jpg (dengan orientasi portrait tegak yang rapi) -->
+                <div onclick="triggerPhotoLove(this)" class="liquid-glass tilt-card photo-card">
+                    <div class="photo-frame">
+                        <img src="https://user70700.na.imgto.link/public/20261209/a3d8320792d91f8020854a13-img-1417.avif"
+                             alt="Dwi Sinta Lestari - Close Up Manis"
+                             onerror="this.src='https://user70700.na.imgto.link/public/20261209/a3d8320792d91f8020854a13-img-1417.avif"
+                             class="photo-img photo-orient-fix">
+                        <button type="button"
+                                onclick="event.stopPropagation(); openLightbox('https://user70700.na.imgto.link/public/20261209/a3d8320792d91f8020854a13-img-1417.avif', 'Soft & Radiant 🌸', 'Keanggunan alami dengan senyum lembut yang menawan di usia ke-19.', true)"
+                                class="zoom-btn"
+                                title="Perbesar Foto">🔍</button>
+                        <div class="like-pill">
+                            <span>🌸</span>
+                            <span class="photo-like-count">19</span>
+                        </div>
+                    </div>
+                    <div class="photo-caption-box">
+                        <h3 class="photo-caption-title">Soft & Radiant 🌸</h3>
+                        <p class="photo-caption-sub">Hello, 19th year of grace!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE WISH BUBBLES (5 KAPSUL HARAPAN DARI RIKO) -->
+        <section id="kapsul-section" class="liquid-glass tilt-card card-section">
+            <span class="badge-pill">Interactive Wish Bubbles</span>
+            <h2 class="section-heading">Kapsul Harapan & Alasan Sayang dari Riko 🫧</h2>
+            <p class="hero-desc" style="margin-top: 8px;">
+                Sentuh atau pecahkan (<em>pop!</em>) setiap gelembung kaca cair melayang di bawah ini untuk membuka doa spesial dan pesan manis dari Riko!
+            </p>
+
+            <div id="bubbles-container" class="bubbles-grid">
+                <button type="button" onclick="popWishBubble(this, 0)" style="animation-delay: 0s;" class="wish-bubble">
+                    <span class="bubble-emoji">🌸</span>
+                    <span class="bubble-label">Kapsul 1</span>
+                </button>
+                <button type="button" onclick="popWishBubble(this, 1)" style="animation-delay: 0.7s;" class="wish-bubble">
+                    <span class="bubble-emoji">🎓</span>
+                    <span class="bubble-label">Kapsul 2</span>
+                </button>
+                <button type="button" onclick="popWishBubble(this, 2)" style="animation-delay: 1.4s;" class="wish-bubble">
+                    <span class="bubble-emoji">💑</span>
+                    <span class="bubble-label">Kapsul 3</span>
+                </button>
+                <button type="button" onclick="popWishBubble(this, 3)" style="animation-delay: 0.4s;" class="wish-bubble">
+                    <span class="bubble-emoji">✨</span>
+                    <span class="bubble-label">Kapsul 4</span>
+                </button>
+                <button type="button" onclick="popWishBubble(this, 4)" style="animation-delay: 1.1s;" class="wish-bubble">
+                    <span class="bubble-emoji">💖</span>
+                    <span class="bubble-label">Kapsul 5</span>
+                </button>
+            </div>
+
+            <div class="bubble-msg-card">
+                <p id="bubble-msg-title" class="bubble-msg-title">✨ Pilih & Pecahkan Gelembung Kaca di Atas ✨</p>
+                <p id="bubble-msg-body" class="bubble-msg-body">
+                    Ada 5 pesan rahasia dan doa manis dari Riko yang tersimpan di dalam gelembung kaca cair.
+                </p>
+                <span id="bubble-progress" class="progress-chip">0 / 5 Kapsul Terbuka</span>
+            </div>
+
+            <div style="margin-top: 16px;">
+                <button id="reset-bubbles-btn" type="button" onclick="resetWishBubbles()" class="btn-glass-white hidden" style="font-size: 12px; padding: 9px 18px;">
+                    🫧 Munculkan Lagi Semua Gelembung
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE BIRTHDAY CAKE (KLIK, GESER, ATAU TIUP MIKROFON) -->
+        <section id="kue-section" class="liquid-glass tilt-card card-section">
+            <span class="badge-pill">Make A Wish</span>
+            <h2 class="section-heading">Pejamkan Mata & Tiup Lilinnya 🎂</h2>
+            <p id="cake-instruction" class="hero-desc" style="margin-top: 8px;">
+                Ucapkan harapan terbaikmu untuk usia ke-19, lalu ketuk/geser api lilin atau gunakan fitur tiup mikrofon!
+            </p>
+
+            <div class="cake-stage">
+                <div id="cake-interactive-area"
+                     onclick="blowCandles()"
+                     ontouchmove="blowCandles()"
+                     class="cake-touch-area"
+                     title="Klik atau geser untuk meniup lilin!">
+                    <!-- Explicit width & height 260x260 pada SVG kue -->
+                    <svg width="260" height="260" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Piring Kaca Kue -->
+                        <ellipse cx="150" cy="262" rx="125" ry="18" fill="rgba(255,255,255,0.88)" stroke="#FBCFE8" stroke-width="3"/>
+                        <ellipse cx="150" cy="258" rx="112" ry="13" fill="rgba(255,228,236,0.75)"/>
+
+                        <!-- Layer Bawah Kue -->
+                        <path d="M55 190 H245 V245 C245 253 202 260 150 260 C98 260 55 253 55 245 V190 Z" fill="url(#cakeBottomGrad)"/>
+                        <ellipse cx="150" cy="190" rx="95" ry="15" fill="#FFC2D4"/>
+
+                        <!-- Dekorasi Mutiara Bawah -->
+                        <g fill="#FFF5F7">
+                            <circle cx="70" cy="250" r="5"/><circle cx="90" cy="254" r="5"/><circle cx="110" cy="257" r="5"/>
+                            <circle cx="130" cy="258" r="5"/><circle cx="150" cy="259" r="5"/><circle cx="170" cy="258" r="5"/>
+                            <circle cx="190" cy="257" r="5"/><circle cx="210" cy="254" r="5"/><circle cx="230" cy="250" r="5"/>
+                        </g>
+
+                        <!-- Layer Atas Kue -->
+                        <path d="M80 135 H220 V185 C220 192 188 198 150 198 C112 198 80 192 80 185 V135 Z" fill="url(#cakeTopGrad)"/>
+                        <ellipse cx="150" cy="135" rx="70" ry="12" fill="#FFF0F5"/>
+
+                        <!-- Lelehan Krim Stroberi -->
+                        <path d="M80 135 C80 142 112 147 150 147 C188 147 220 142 220 135 V150 C220 158 210 158 210 149 C210 144 200 144 200 155 C200 164 190 164 190 151 C190 145 178 145 178 159 C178 168 166 168 166 152 C166 146 154 146 154 161 C154 170 142 170 142 152 C142 146 130 146 130 158 C130 166 118 166 118 151 C118 145 106 145 106 156 C106 163 95 163 95 150 C95 144 80 145 80 152 Z" fill="#FFFFFF" opacity="0.94"/>
+
+                        <!-- Pita Lucu di Tengah Kue -->
+                        <path d="M150 218 C138 206 122 206 122 218 C122 228 138 228 150 218 Z" fill="#F43F5E"/>
+                        <path d="M150 218 C162 206 178 206 178 218 C178 228 162 228 150 218 Z" fill="#F43F5E"/>
+                        <path d="M146 220 L135 238 L143 236 L150 223 Z" fill="#E11D48"/>
+                        <path d="M154 220 L165 238 L157 236 L150 223 Z" fill="#E11D48"/>
+                        <circle cx="150" cy="218" r="5" fill="#FFE4E6"/>
+
+                        <!-- Lilin Angka "1" -->
+                        <g transform="translate(122, 82)">
+                            <rect x="4" y="12" width="12" height="42" rx="5" fill="url(#candleGrad)" stroke="#FFF" stroke-width="1.5"/>
+                            <path d="M4 22 L16 28 M4 34 L16 40" stroke="#FFF" stroke-width="2" opacity="0.7"/>
+                            <line x1="10" y1="12" x2="10" y2="5" stroke="#591c31" stroke-width="2" stroke-linecap="round"/>
+                            <g id="flame-1" class="candle-flame">
+                                <path d="M10 -14 C16 -4 17 3 10 6 C3 3 4 -4 10 -14 Z" fill="#F59E0B"/>
+                                <path d="M10 -9 C13 -3 14 1 10 4 C6 1 7 -3 10 -9 Z" fill="#FEF08A"/>
+                            </g>
+                            <g id="smoke-1" class="hidden">
+                                <circle cx="10" cy="0" r="4" fill="#CBD5E1" opacity="0.7"/>
+                                <circle cx="13" cy="-8" r="5" fill="#E2E8F0" opacity="0.5"/>
+                            </g>
+                        </g>
+
+                        <!-- Lilin Angka "9" -->
+                        <g transform="translate(156, 82)">
+                            <rect x="4" y="12" width="12" height="42" rx="5" fill="url(#candleGrad)" stroke="#FFF" stroke-width="1.5"/>
+                            <path d="M4 22 L16 28 M4 34 L16 40" stroke="#FFF" stroke-width="2" opacity="0.7"/>
+                            <line x1="10" y1="12" x2="10" y2="5" stroke="#591c31" stroke-width="2" stroke-linecap="round"/>
+                            <g id="flame-2" class="candle-flame" style="animation-delay: 0.25s;">
+                                <path d="M10 -14 C16 -4 17 3 10 6 C3 3 4 -4 10 -14 Z" fill="#F59E0B"/>
+                                <path d="M10 -9 C13 -3 14 1 10 4 C6 1 7 -3 10 -9 Z" fill="#FEF08A"/>
+                            </g>
+                            <g id="smoke-2" class="hidden">
+                                <circle cx="10" cy="0" r="4" fill="#CBD5E1" opacity="0.7"/>
+                                <circle cx="7" cy="-8" r="5" fill="#E2E8F0" opacity="0.5"/>
+                            </g>
+                        </g>
+
+                        <!-- Badge Angka 19 -->
+                        <circle cx="150" cy="172" r="16" fill="#FFF" stroke="#F43F5E" stroke-width="2"/>
+                        <text x="150" y="177" text-anchor="middle" fill="#BE123C" font-family="Georgia, serif" font-weight="bold" font-size="15">19</text>
+
+                        <defs>
+                            <linearGradient id="cakeBottomGrad" x1="55" y1="190" x2="245" y2="255" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FF9EBB"/>
+                                <stop offset="1" stop-color="#FF7597"/>
+                            </linearGradient>
+                            <linearGradient id="cakeTopGrad" x1="80" y1="135" x2="220" y2="195" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FFD6E4"/>
+                                <stop offset="1" stop-color="#FFADC6"/>
+                            </linearGradient>
+                            <linearGradient id="candleGrad" x1="4" y1="12" x2="16" y2="54" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FDA4AF"/>
+                                <stop offset="1" stop-color="#F43F5E"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Indikator Mikrofon -->
+            <div id="mic-status-bar" class="mic-bar-box hidden">
+                <div class="mic-bar-header">
+                    <span>🎙️ Tiup ke mikrofon HP/Laptop...</span>
+                    <span id="mic-level-label">0%</span>
+                </div>
+                <div class="mic-track">
+                    <div id="mic-level-fill" class="mic-fill"></div>
+                </div>
+            </div>
+
+            <div class="btn-group" style="margin-top: 8px;">
+                <button id="blow-btn" type="button" onclick="blowCandles()" class="btn-liquid-pink">
+                    <span>💨 Tiup Lilin Sekarang</span>
+                </button>
+                <button id="mic-blow-btn" type="button" onclick="enableMicBlow()" class="btn-glass-white">
+                    <span>🎙️ Tiup Pakai Mikrofon</span>
+                </button>
+                <button id="relight-btn" type="button" onclick="relightCandles()" class="btn-glass-white hidden">
+                    <span>🔥 Nyalakan Lagi Lilinnya</span>
+                </button>
+            </div>
+
+            <!-- Pesan Kejutan Setelah Lilin Ditiup -->
+            <div id="wish-surprise-box" class="surprise-card hidden">
+                <p style="font-family: var(--font-hand); font-size: 28px; font-weight: 700; color: #db2777;">
+                    Selamat ulang tahun ke-19 sayangku! 🎉🥳
+                </p>
+                <p style="font-size: 13.5px; color: var(--text-main); margin-top: 6px; line-height: 1.6;">
+                    Semoga semua doa baik yang baru saja kamu bisikkan dalam hati segera dikabulkan satu per satu. Aku selalu ada di sampingmu untuk merayakan setiap langkah indahmu — <strong style="color: #be123c;">Riko 🎂✨</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. AMPLOP SURAT CINTA 3D + TYPEWRITER + HUG BUTTON -->
+        <section class="liquid-glass tilt-card card-section">
+            <div class="letter-icon-badge float-anim">
+                <!-- Explicit width & height pada SVG amplop -->
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+            </div>
+
+            <h2 class="section-heading">Sepucuk Surat di Usia 19 Tahun 💌</h2>
+            <p class="gallery-sub">Ketuk amplop kaca 3D di bawah untuk membuka surat dari Riko</p>
+
+            <div class="envelope-wrapper">
+                <div id="letter-envelope" onclick="toggleLetter()" class="envelope-card">
+                    <div class="envelope-flap">
+                        <span style="font-size: 13px;">💖</span>
+                    </div>
+
+                    <!-- Tampilan Amplop Tertutup -->
+                    <div id="letter-closed-view" class="envelope-closed-body">
+                        <div style="font-size: 32px; margin-bottom: 6px;">🎀</div>
+                        <p style="font-family: var(--font-serif); font-size: 19px; font-weight: 700; color: var(--rose-dark);">
+                            Untuk: Dwi Sinta Lestari
+                        </p>
+                        <p style="font-family: var(--font-hand); font-size: 24px; font-weight: 700; color: #e11d48; margin-top: 2px;">
+                            Dari aku sayang, Riko 💕
+                        </p>
+                        <p style="font-size: 11px; font-weight: 700; color: #db2777; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px;">
+                            Ketuk untuk membuka segel amplop ✨
+                        </p>
+                    </div>
+
+                    <!-- Tampilan Surat Terbuka dengan Efek Ketik -->
+                    <div id="letter-open-view" class="envelope-open-body hidden">
+                        <div class="letter-header-row">
+                            <span style="font-family: var(--font-hand); font-size: 25px; font-weight: 700; color: #db2777;">
+                                Untuk Sayangku, Dwi Sinta Lestari,
+                            </span>
+                            <span class="progress-chip" style="margin-top: 0;">9 Des 2026</span>
+                        </div>
+
+                        <div class="typewriter-box">
+                            <p id="typewriter-p1"></p>
+                            <p id="typewriter-p2"></p>
+                        </div>
+
+                        <p id="letter-signature" class="letter-sig">
+                            Dengan sepenuh cinta, Riko 🤍✨
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Kirim Pelukan & Cinta -->
+            <div class="hug-area">
+                <button type="button" onclick="sendHugsAndLove(event)" class="btn-liquid-pink" style="padding: 15px 30px; font-size: 15px;">
+                    <span>💖 Kirim Pelukan & Cinta dari Riko</span>
+                </button>
+                <p style="font-size: 12px; font-weight: 600; color: var(--text-muted);">
+                    Pelukan hangat dari Riko terkirim: <span id="hug-count" style="color: #db2777; font-weight: 700; font-size: 14px;">19</span> pelukan 🤗
+                </p>
+                <div id="hug-toast" class="hug-toast hidden">
+                    Pelukan hangat & sayang dari Riko terkirim untuk Dwi Sinta Lestari! 💖
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="liquid-glass footer-pill">
+            Made with endless love for <strong style="color: #db2777;">Dwi Sinta Lestari</strong> • <strong style="color: #be123c;">Dari aku sayang, Riko 💖</strong>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal untuk Memperbesar Foto -->
+    <div id="photo-lightbox" onclick="closeLightbox(event)" class="lightbox-overlay hidden">
+        <div onclick="event.stopPropagation()" class="liquid-glass lightbox-box">
+            <button type="button" onclick="closeLightbox(event)" class="lightbox-close">✕</button>
+            <div class="lightbox-img-wrap">
+                <img id="lightbox-img" src="" alt="Preview Kenangan" class="photo-img">
+            </div>
+            <div style="margin-top: 14px; padding: 0 8px;">
+                <h3 id="lightbox-title" style="font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--rose-dark);"></h3>
+                <p id="lightbox-caption" style="font-size: 13px; color: var(--text-main); margin-top: 4px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERACTIVE ENGINE -->
+    <script>
+        /* =========================================================
+           1. CURSOR & TOUCH SPARKLES + LIQUID RIPPLE + PARALLAX
+           ========================================================= */
+        let lastTrailTime = 0;
+        const trailSymbols = ['🌸', '✨', '💖', '🎀', '✦', '💕'];
+
+        function spawnSparkleParticle(x, y) {
+            const now = Date.now();
+            if (now - lastTrailTime < 50) return;
+            lastTrailTime = now;
+
+            const el = document.createElement('span');
+            el.className = 'cursor-sparkle';
+            el.textContent = trailSymbols[Math.floor(Math.random() * trailSymbols.length)];
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.setProperty('--dx', ((Math.random() - 0.5) * 44) + 'px');
+            el.style.setProperty('--dy', (16 + Math.random() * 28) + 'px');
+
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1120);
+        }
+
+        function spawnLiquidRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'liquid-ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 860);
+
+            for (let i = 0; i < 4; i++) {
+                const spark = document.createElement('span');
+                spark.className = 'cursor-sparkle';
+                spark.textContent = ['💖', '✨', '🌸', '🎀'][i];
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                const angle = (Math.PI / 2) * i + Math.random() * 0.5;
+                spark.style.setProperty('--dx', (Math.cos(angle) * 40) + 'px');
+                spark.style.setProperty('--dy', (Math.sin(angle) * 40) + 'px');
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 1100);
+            }
+        }
+
+        const parallaxOrbs = document.querySelectorAll('.parallax-orb');
+        function updateParallax(clientX, clientY) {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const offsetX = clientX - centerX;
+            const offsetY = clientY - centerY;
+
+            parallaxOrbs.forEach(orb => {
+                const speed = parseFloat(orb.getAttribute('data-parallax-speed')) || 0.02;
+                orb.style.marginLeft = (offsetX * speed) + 'px';
+                orb.style.marginTop = (offsetY * speed) + 'px';
+            });
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            spawnSparkleParticle(e.clientX, e.clientY);
+            updateParallax(e.clientX, e.clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                spawnSparkleParticle(e.touches[0].clientX, e.touches[0].clientY);
+                updateParallax(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        window.addEventListener('click', (e) => {
+            spawnLiquidRipple(e.clientX, e.clientY);
+        }, { passive: true });
+
+        /* =========================================================
+           2. 3D TILT & SPECULAR GLARE PADA KARTU KACA
+           ========================================================= */
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const percentX = (x / rect.width) * 100;
+                const percentY = (y / rect.height) * 100;
+                card.style.setProperty('--glare-x', percentX + '%');
+                card.style.setProperty('--glare-y', percentY + '%');
+
+                const rotateY = ((x / rect.width) - 0.5) * 6;
+                const rotateX = (0.5 - (y / rect.height)) * 6;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+                card.style.setProperty('--glare-x', '50%');
+                card.style.setProperty('--glare-y', '20%');
+            });
+        });
+
+        /* =========================================================
+           3. PHOTO HEART REACTION & LIGHTBOX MODAL
+           ========================================================= */
+        function triggerPhotoLove(cardEl) {
+            const countSpan = cardEl.querySelector('.photo-like-count');
+            if (countSpan) {
+                countSpan.textContent = parseInt(countSpan.textContent, 10) + 1;
+            }
+
+            const imgContainer = cardEl.querySelector('.photo-frame');
+            if (imgContainer) {
+                const heartBurst = document.createElement('div');
+                heartBurst.className = 'photo-heart-burst';
+                heartBurst.textContent = '💖';
+                imgContainer.appendChild(heartBurst);
+                setTimeout(() => heartBurst.remove(), 920);
+            }
+
+            playSparkleChime();
+        }
+
+        function openLightbox(src, title, caption, needsRotate) {
+            const modal = document.getElementById('photo-lightbox');
+            const img = document.getElementById('lightbox-img');
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-caption').textContent = caption;
+
+            img.src = src;
+            if (needsRotate) {
+                img.style.transform = 'rotate(-90deg) scale(1.36)';
+            } else {
+                img.style.transform = 'none';
+            }
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(e) {
+            if (e) e.preventDefault();
+            document.getElementById('photo-lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        /* =========================================================
+           4. KAPSUL HARAPAN & ALASAN SAYANG DARI RIKO (WISH BUBBLES)
+           ========================================================= */
+        const wishCapsulesData = [
+            {
+                title: "Kapsul 1 — Senyum Manismu 🌸",
+                body: "Dari Riko: \"Aku selalu jatuh hati sama senyum ceria kamu. Di usia 19 tahun ini, semoga selalu ada ribuan alasan yang bikin kamu tersenyum setiap hari.\""
+            },
+            {
+                title: "Kapsul 2 — Langkah & Cita-Cita 🎓",
+                body: "Dari Riko: \"Semoga semua impian, dan rencana besar yang lagi kamu perjuangkan dimudahkan jalannya. Aku bakal selalu jadi supporter nomor satumu!\""
+            },
+            {
+                title: "Kapsul 3 — Kebersamaan Kita 💑",
+                body: "Dari Riko: \"Terima kasih sudah jadi rumah ternyaman dan partner paling seru. Semoga kita terus bikin banyak kenangan indah bareng sampai tahun-tahun berikutnya.\""
+            },
+            {
+                title: "Kapsul 4 — Kesehatan & Ketenangan ✨",
+                body: "Dari Riko: \"Jangan lupa jaga kesehatan dan istirahat yang cukup ya, sayang. Semoga hatimu selalu dikelilingi ketenangan dan hal-hal baik.\""
+            },
+            {
+                title: "Kapsul 5 — Sayang Tanpa Batas 💖",
+                body: "Dari Riko: \"Selamat ulang tahun ke-19, Dwi Sinta Lestari! Apa pun yang terjadi, ingat ya kalau Riko selalu sayang sama kamu sepenuh hati.\""
+            }
+        ];
+
+        let openedCapsulesSet = new Set();
+
+        function popWishBubble(btnEl, index) {
+            if (btnEl.classList.contains('popped')) return;
+
+            btnEl.classList.add('popped');
+            openedCapsulesSet.add(index);
+            playSparkleChime();
+
+            const data = wishCapsulesData[index];
+            document.getElementById('bubble-msg-title').textContent = data.title;
+            document.getElementById('bubble-msg-body').textContent = data.body;
+            document.getElementById('bubble-progress').textContent = `${openedCapsulesSet.size} / 5 Kapsul Terbuka`;
+
+            if (openedCapsulesSet.size === 5) {
+                launchPinkGoldConfetti();
+                document.getElementById('reset-bubbles-btn').classList.remove('hidden');
+            }
+        }
+
+        function resetWishBubbles() {
+            openedCapsulesSet.clear();
+            const bubbles = document.querySelectorAll('#bubbles-container .wish-bubble');
+            bubbles.forEach(b => b.classList.remove('popped'));
+            document.getElementById('reset-bubbles-btn').classList.add('hidden');
+            document.getElementById('bubble-msg-title').textContent = '✨ Pilih & Pecahkan Gelembung Kaca di Atas ✨';
+            document.getElementById('bubble-msg-body').textContent = 'Ada 5 pesan rahasia dan doa manis dari Riko yang tersimpan di dalam gelembung kaca cair.';
+            document.getElementById('bubble-progress').textContent = '0 / 5 Kapsul Terbuka';
+        }
+
+        /* =========================================================
+           5. INTERACTIVE CAKE (KLIK, GESER, & TIUP MIKROFON)
+           ========================================================= */
+        let candlesLit = true;
+        let micStream = null;
+        let micCheckInterval = null;
+
+        function blowCandles() {
+            if (!candlesLit) return;
+            candlesLit = false;
+
+            document.getElementById('flame-1').classList.add('hidden');
+            document.getElementById('flame-2').classList.add('hidden');
+
+            const smoke1 = document.getElementById('smoke-1');
+            const smoke2 = document.getElementById('smoke-2');
+            smoke1.classList.remove('hidden');
+            smoke2.classList.remove('hidden');
+            smoke1.classList.add('smoke-puff');
+            smoke2.classList.add('smoke-puff');
+
+            document.getElementById('blow-btn').classList.add('hidden');
+            document.getElementById('mic-blow-btn').classList.add('hidden');
+            document.getElementById('mic-status-bar').classList.add('hidden');
+            document.getElementById('relight-btn').classList.remove('hidden');
+            document.getElementById('wish-surprise-box').classList.remove('hidden');
+            document.getElementById('cake-instruction').textContent = 'Selamat ulang tahun ke-19 sayangku! Dari aku, Riko ✨';
+
+            stopMicListening();
+            playSparkleChime();
+            launchPinkGoldConfetti();
+        }
+
+        function relightCandles() {
+            candlesLit = true;
+            document.getElementById('flame-1').classList.remove('hidden');
+            document.getElementById('flame-2').classList.remove('hidden');
+
+            const smoke1 = document.getElementById('smoke-1');
+            const smoke2 = document.getElementById('smoke-2');
+            smoke1.classList.add('hidden');
+            smoke2.classList.add('hidden');
+            smoke1.classList.remove('smoke-puff');
+            smoke2.classList.remove('smoke-puff');
+
+            document.getElementById('blow-btn').classList.remove('hidden');
+            document.getElementById('mic-blow-btn').classList.remove('hidden');
+            document.getElementById('relight-btn').classList.add('hidden');
+            document.getElementById('wish-surprise-box').classList.add('hidden');
+            document.getElementById('cake-instruction').textContent = 'Ucapkan harapan terbaikmu untuk usia ke-19, lalu ketuk/geser api lilin atau gunakan fitur tiup mikrofon!';
+        }
+
+        async function enableMicBlow() {
+            if (!candlesLit) return;
+            const statusBar = document.getElementById('mic-status-bar');
+            const levelFill = document.getElementById('mic-level-fill');
+            const levelLabel = document.getElementById('mic-level-label');
+
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    document.getElementById('cake-instruction').textContent = 'Browser tidak mendukung mikrofon, silakan ketuk/geser langsung pada kue untuk meniup lilin! 🎂';
+                    return;
+                }
+
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                initAudioContext();
+                const source = audioCtx.createMediaStreamSource(micStream);
+                const analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+
+                statusBar.classList.remove('hidden');
+                const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+                micCheckInterval = setInterval(() => {
+                    if (!candlesLit) {
+                        stopMicListening();
+                        return;
+                    }
+                    analyser.getByteFrequencyData(dataArray);
+                    let sum = 0;
+                    for (let i = 0; i < dataArray.length; i++) {
+                        sum += dataArray[i];
+                    }
+                    const avg = sum / dataArray.length;
+                    const percent = Math.min(100, Math.round((avg / 65) * 100));
+                    levelFill.style.width = percent + '%';
+                    levelLabel.textContent = percent + '%';
+
+                    if (percent >= 72) {
+                        blowCandles();
+                    }
+                }, 80);
+            } catch (err) {
+                document.getElementById('cake-instruction').textContent = 'Izin mikrofon dilewati — kamu bisa langsung ketuk atau geser pada kue untuk meniup lilin! 🕯️';
+            }
+        }
+
+        function stopMicListening() {
+            if (micCheckInterval) {
+                clearInterval(micCheckInterval);
+                micCheckInterval = null;
+            }
+            if (micStream) {
+                micStream.getTracks().forEach(track => track.stop());
+                micStream = null;
+            }
+        }
+
+        /* =========================================================
+           6. AMPLOP 3D + TYPEWRITER + FLOATING HEARTS ("KIRIM PELUKAN")
+           ========================================================= */
+        let isLetterOpen = false;
+        let hasTypedLetter = false;
+
+        const letterParagraph1 = "Selamat ulang tahun yang ke-19, sayang! Dari tanggal 9 Desember 2007 sampai detik ini, kamu tumbuh menjadi perempuan yang luar biasa manis, ceria, dan selalu bikin hari-hariku terasa jauh lebih berwarna.";
+        const letterParagraph2 = "Melihat setiap senyummu dan mengingat semua momen kebersamaan kita—dari jalan-jalan seru sampai foto bareng—selalu bikin aku bersyukur punya kamu. Di usia 19 yang cantik ini, semoga kamu selalu sehat, bahagia tanpa batas, dan semua impianmu tercapai.";
+
+        function runLetterTypewriter() {
+            if (hasTypedLetter) return;
+            hasTypedLetter = true;
+
+            const p1El = document.getElementById('typewriter-p1');
+            const p2El = document.getElementById('typewriter-p2');
+            const sigEl = document.getElementById('letter-signature');
+
+            p1El.textContent = '';
+            p2El.textContent = '';
+
+            let i = 0;
+            const speed = 18;
+
+            function typeP1() {
+                if (i < letterParagraph1.length) {
+                    p1El.textContent += letterParagraph1.charAt(i);
+                    i++;
+                    setTimeout(typeP1, speed);
+                } else {
+                    let j = 0;
+                    function typeP2() {
+                        if (j < letterParagraph2.length) {
+                            p2El.textContent += letterParagraph2.charAt(j);
+                            j++;
+                            setTimeout(typeP2, speed);
+                        } else {
+                            sigEl.classList.add('visible');
+                        }
+                    }
+                    setTimeout(typeP2, 180);
+                }
+            }
+            typeP1();
+        }
+
+        function toggleLetter() {
+            isLetterOpen = !isLetterOpen;
+            const closedView = document.getElementById('letter-closed-view');
+            const openView = document.getElementById('letter-open-view');
+            const envelope = document.getElementById('letter-envelope');
+
+            if (isLetterOpen) {
+                envelope.classList.add('envelope-open');
+                closedView.classList.add('hidden');
+                openView.classList.remove('hidden');
+                playSparkleChime();
+                runLetterTypewriter();
+            } else {
+                envelope.classList.remove('envelope-open');
+                closedView.classList.remove('hidden');
+                openView.classList.add('hidden');
+            }
+        }
+
+        let hugCounter = 19;
+        let hugToastTimeout = null;
+        function sendHugsAndLove(event) {
+            if (event) event.stopPropagation();
+            hugCounter++;
+            document.getElementById('hug-count').textContent = hugCounter;
+            playSparkleChime();
+
+            const hugToast = document.getElementById('hug-toast');
+            hugToast.classList.remove('hidden');
+            if (hugToastTimeout) clearTimeout(hugToastTimeout);
+            hugToastTimeout = setTimeout(() => {
+                hugToast.classList.add('hidden');
+            }, 3400);
+
+            const emojis = ['💖', '🤗', '🌸', '🎀', '💕', '✨', '🥰', '🌷'];
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = (6 + Math.random() * 88) + 'vw';
+                heart.style.animationDuration = (2.3 + Math.random() * 1.5) + 's';
+                heart.style.animationDelay = (i * 0.06) + 's';
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4100);
+            }
+        }
+
+        /* =========================================================
+           7. PINK & ROSE GOLD CONFETTI ENGINE (CANVAS)
+           ========================================================= */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchPinkGoldConfetti() {
+            const colors = ['#FF7597', '#FFB3C6', '#F43F5E', '#FDE047', '#F59E0B', '#FFFFFF', '#E879F9'];
+            for (let i = 0; i < 140; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+                    y: canvas.height * 0.55,
+                    vx: (Math.random() - 0.5) * 17,
+                    vy: -Math.random() * 17 - 5,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    shape: Math.random() > 0.4 ? 'rect' : 'circle',
+                    gravity: 0.32,
+                    drag: 0.98
+                });
+            }
+            if (!animFrameId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p, index) => {
+                p.vx *= p.drag;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+
+                if (p.shape === 'rect') {
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+
+                if (p.y > canvas.height + 30) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                animFrameId = null;
+            }
+        }
+
+        /* =========================================================
+           8. WEB AUDIO API — MUSIC BOX "HAPPY BIRTHDAY" + VISUALIZER
+           ========================================================= */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let melodyTimeout = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSparkleChime() {
+            try {
+                initAudioContext();
+                const now = audioCtx.currentTime;
+                const notes = [587.33, 739.99, 880, 1174.66];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.06 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.45);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.06);
+                    osc.stop(now + idx * 0.06 + 0.5);
+                });
+            } catch (e) {}
+        }
+
+        const birthdayMelody = [
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.1 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.1 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 }, { f: 293.66, d: 1.1 },
+            { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.3 }
+        ];
+
+        function playNote(freq, startTime, duration) {
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * 2, startTime);
+
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.11, startTime + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.35);
+
+            osc.connect(gain);
+            overtone.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            overtone.start(startTime);
+            osc.stop(startTime + duration + 0.4);
+            overtone.stop(startTime + duration + 0.4);
+        }
+
+        function scheduleMelodyLoop() {
+            if (!isPlayingMusic) return;
+            initAudioContext();
+
+            let cursor = audioCtx.currentTime + 0.05;
+            let totalDuration = 0;
+
+            birthdayMelody.forEach(note => {
+                playNote(note.f, cursor, note.d);
+                cursor += note.d;
+                totalDuration += note.d;
+            });
+
+            melodyTimeout = setTimeout(() => {
+                if (isPlayingMusic) scheduleMelodyLoop();
+            }, (totalDuration + 0.8) * 1000);
+        }
+
+        function toggleBirthdayMusic() {
+            const statusText = document.getElementById('music-status-text');
+            const playIcon = document.getElementById('icon-music-play');
+            const visualizer = document.getElementById('music-visualizer');
+
+            if (!isPlayingMusic) {
+                isPlayingMusic = true;
+                statusText.textContent = 'Sedang Diputar...';
+                playIcon.classList.add('hidden');
+                visualizer.classList.remove('hidden');
+                visualizer.classList.add('eq-playing');
+                scheduleMelodyLoop();
+            } else {
+                isPlayingMusic = false;
+                statusText.textContent = 'Putar Lagu Ultah';
+                playIcon.classList.remove('hidden');
+                visualizer.classList.add('hidden');
+                visualizer.classList.remove('eq-playing');
+                if (melodyTimeout) clearTimeout(melodyTimeout);
+            }
+        }
+    </script>
+</body>
+</html>
